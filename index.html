@@ -28,11 +28,14 @@
     <meta name="twitter:description" content="Soluções corporativas de alta eficiência impulsionadas por Inteligência Artificial, microsserviços e produtos B2B escaláveis.">
     <meta name="twitter:image" content="https://www.tcaicorp.online/logo-tc.jpg">
 
-    <!-- Favicon e Ícones Multiplataforma (Sem Quebra) -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <!-- Favicon e Ícones Multiplataforma -->
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
+    <link rel="shortcut icon" href="favicon.ico?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+    <meta name="apple-mobile-web-app-title" content="TCAI Corp">
+    <link rel="manifest" href="site.webmanifest?v=2">
 
     <!-- Content Signals para Agentes e Modelos de IA -->
     <meta name="content-signal" content="search=yes, ai-train=no">
@@ -461,7 +464,12 @@
                     <a href="#metricas" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors" data-agent-action="navigate-section" data-agent-target="metricas" data-i18n="nav_metrics">Impacto Operacional</a>
                     <a href="#expertises" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors" data-agent-action="navigate-section" data-agent-target="expertises" data-i18n="nav_pillars">Pilares e Soluções</a>
                     <a href="#projetos" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors" data-agent-action="navigate-section" data-agent-target="projetos" data-i18n="nav_projects">Produtos e Cases</a>
-                    <a href="blog/" class="px-3 py-2 rounded-lg text-sm font-semibold text-primary-700 bg-primary-50/70 hover:bg-primary-100/80 transition-colors flex items-center gap-1.5" data-agent-action="navigate-blog">
+                    <a href="raio-x-retrabalho" aria-label="Raio-X do Retrabalho — Calculadora gratuita" class="px-3 py-2 rounded-lg text-sm font-semibold text-primary-700 bg-primary-50/80 hover:bg-primary-100/90 transition-colors flex items-center gap-1.5 whitespace-nowrap" data-agent-action="navigate-raiox">
+                        <i class="fa-solid fa-calculator text-xs text-primary-600" aria-hidden="true"></i>
+                        <span class="hidden xl:inline" data-i18n="nav_raiox">Raio-X do Retrabalho</span>
+                        <span class="xl:hidden">Raio-X</span>
+                    </a>
+                    <a href="blog/" class="px-3 py-2 rounded-lg text-sm font-semibold text-primary-700 bg-primary-50/70 hover:bg-primary-100/80 transition-colors flex items-center gap-1.5 whitespace-nowrap" data-agent-action="navigate-blog">
                         <i class="fa-solid fa-newspaper text-xs text-primary-600"></i>
                         <span data-i18n="nav_blog">Blog e Insights</span>
                     </a>
@@ -498,6 +506,7 @@
             <a href="#metricas" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50" data-agent-action="navigate-section" data-agent-target="metricas" data-i18n="nav_metrics">Impacto Operacional</a>
             <a href="#expertises" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50" data-agent-action="navigate-section" data-agent-target="expertises" data-i18n="nav_pillars">Pilares e Soluções</a>
             <a href="#projetos" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50" data-agent-action="navigate-section" data-agent-target="projetos" data-i18n="nav_projects">Produtos e Cases</a>
+            <a href="raio-x-retrabalho" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-bold text-primary-700 bg-primary-50/80 hover:bg-primary-100" data-agent-action="navigate-raiox" data-i18n="nav_raiox">Raio-X do Retrabalho</a>
             <a href="blog/" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-bold text-primary-700 bg-primary-50/70 hover:bg-primary-100" data-agent-action="navigate-blog" data-i18n="nav_blog">Blog e Insights</a>
             <a href="#contato" rel="contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50" data-agent-action="navigate-section" data-agent-target="contato" data-i18n="nav_contact">Contato</a>
         </div>
@@ -1788,6 +1797,7 @@
                         <li><a href="https://www.rankproseo.com.br" target="_blank" rel="noopener noreferrer" class="hover:text-primary-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="footer_prod_rankpro">RankPro SEO</span></a></li>
                         <li><a href="https://vailotar.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="footer_prod_vailotar">VaiLotar TravelTech</span></a></li>
                         <li><a href="#projetos" class="hover:text-primary-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footer_prod_auditia">Auditia e TaxTech</span></a></li>
+                        <li><a href="raio-x-retrabalho" class="hover:text-primary-400 text-sky-300 font-semibold transition-colors flex items-center gap-1.5"><i class="fa-solid fa-calculator text-[10px]"></i> <span data-i18n="footer_prod_raiox">Raio-X do Retrabalho (Calculadora)</span></a></li>
                         <li><a href="#projetos" class="hover:text-primary-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footer_prod_rpa">Centros de Excelência RPA</span></a></li>
                     </ul>
                 </div>
@@ -1913,6 +1923,7 @@
                 nav_metrics: "Impacto Operacional",
                 nav_pillars: "Pilares e Soluções",
                 nav_projects: "Produtos e Cases",
+                nav_raiox: "Raio-X do Retrabalho",
                 nav_blog: "Blog e Insights",
                 nav_contact: "Contato",
                 nav_cta: "Falar com a TCAI Corp",
@@ -2170,6 +2181,7 @@
                 footer_prod_rankpro: "RankPro SEO",
                 footer_prod_vailotar: "VaiLotar TravelTech",
                 footer_prod_auditia: "Auditia e TaxTech",
+                footer_prod_raiox: "Raio-X do Retrabalho (Calculadora)",
                 footer_prod_rpa: "Centros de Excelência RPA",
                 footer_llms: "llms.txt (IA Agêntica)",
                 footer_bottom_about: "Sobre Nós",
@@ -2184,6 +2196,7 @@
                 nav_metrics: "Operational Impact",
                 nav_pillars: "Pillars and Solutions",
                 nav_projects: "Products and Cases",
+                nav_raiox: "Rework X-Ray",
                 nav_blog: "Blog and Insights",
                 nav_contact: "Contact",
                 nav_cta: "Talk to TCAI Corp",
@@ -2441,6 +2454,7 @@
                 footer_prod_rankpro: "RankPro SEO",
                 footer_prod_vailotar: "VaiLotar TravelTech",
                 footer_prod_auditia: "Auditia and TaxTech",
+                footer_prod_raiox: "Rework X-Ray (Calculator)",
                 footer_prod_rpa: "RPA Centers of Excellence",
                 footer_llms: "llms.txt (Agentic AI)",
                 footer_bottom_about: "About Us",
