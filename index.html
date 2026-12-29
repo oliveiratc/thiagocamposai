@@ -380,6 +380,10 @@
                     <a href="#projetos" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-800 hover:bg-slate-50 transition-colors" data-agent-action="navigate-section" data-agent-target="projetos" data-i18n="nav_projects">Produtos</a>
                     <a href="#servicos" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-800 hover:bg-slate-50 transition-colors" data-agent-action="navigate-section" data-agent-target="servicos" data-i18n="nav_services">Serviços</a>
                     <a href="#sobre" rel="about" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-800 hover:bg-slate-50 transition-colors" data-agent-action="navigate-section" data-agent-target="sobre" data-i18n="nav_about">Sobre</a>
+                    <a href="raio-x-retrabalho" aria-label="Raio-X do Retrabalho — Calculadora gratuita" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-navy-800 bg-slate-100 hover:bg-slate-200/80 transition-colors whitespace-nowrap" data-agent-action="navigate-raiox">
+                        <span class="hidden xl:inline" data-i18n="nav_raiox">Raio-X do Retrabalho</span>
+                        <span class="xl:hidden">Raio-X</span>
+                    </a>
                     <a href="blog/" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-800 hover:bg-slate-50 transition-colors" data-agent-action="navigate-blog" data-i18n="nav_blog">Blog</a>
                     <a href="#contato" rel="contact" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy-800 hover:bg-slate-50 transition-colors" data-agent-action="navigate-section" data-agent-target="contato" data-i18n="nav_contact">Contato</a>
                 </div>
@@ -414,6 +418,7 @@
             <a href="#projetos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-navy-800" data-agent-action="navigate-section" data-agent-target="projetos" data-i18n="nav_projects">Produtos</a>
             <a href="#servicos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-navy-800" data-agent-action="navigate-section" data-agent-target="servicos" data-i18n="nav_services">Serviços</a>
             <a href="#sobre" rel="about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-navy-800" data-agent-action="navigate-section" data-agent-target="sobre" data-i18n="nav_about">Sobre</a>
+            <a href="raio-x-retrabalho" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-bold text-navy-800 bg-slate-100 hover:bg-slate-200" data-agent-action="navigate-raiox" data-i18n="nav_raiox">Raio-X do Retrabalho</a>
             <a href="blog/" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-navy-800" data-agent-action="navigate-blog" data-i18n="nav_blog">Blog</a>
             <a href="#contato" rel="contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-navy-800" data-agent-action="navigate-section" data-agent-target="contato" data-i18n="nav_contact">Contato</a>
             <div class="pt-2">
@@ -1159,6 +1164,7 @@
                         <li><a href="https://www.rankproseo.com.br" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="footer_prod_rankpro">RankPro SEO</span></a></li>
                         <li><a href="https://vailotar.com.br/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> <span data-i18n="footer_prod_vailotar">VaiLotar TravelTech</span></a></li>
                         <li><a href="#projetos" class="hover:text-sky-300 transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footer_prod_auditia">Auditia &amp; Firmeza</span></a></li>
+                        <li><a href="raio-x-retrabalho" class="hover:text-sky-300 text-sky-300 font-semibold transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-calculator text-[10px]"></i> <span data-i18n="footer_prod_raiox">Raio-X do Retrabalho (Calculadora)</span></a></li>
                         <li><a href="#servicos" class="hover:text-sky-300 transition-colors inline-flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footer_prod_rpa">RPA CoE &amp; BPM Enterprise</span></a></li>
                     </ul>
                 </div>
@@ -1547,6 +1553,7 @@
                 nav_projects: "Produtos",
                 nav_services: "Serviços",
                 nav_about: "Sobre",
+                nav_raiox: "Raio-X do Retrabalho",
                 nav_blog: "Blog",
                 nav_contact: "Contato",
                 nav_cta: "Falar com a TCAI Corp",
@@ -1682,6 +1689,7 @@
                 footer_prod_rankpro: "RankPro SEO",
                 footer_prod_vailotar: "VaiLotar TravelTech",
                 footer_prod_auditia: "Auditia & Firmeza",
+                footer_prod_raiox: "Raio-X do Retrabalho (Calculadora)",
                 footer_prod_rpa: "RPA CoE & BPM Enterprise",
                 footer_col_gov: "Institucional e Governança",
                 footer_about: "Sobre a TCAI Corp",
@@ -1711,6 +1719,7 @@
                 nav_projects: "Products",
                 nav_services: "Services",
                 nav_about: "About",
+                nav_raiox: "Rework X-Ray",
                 nav_blog: "Blog",
                 nav_contact: "Contact",
                 nav_cta: "Talk to TCAI Corp",
@@ -1846,6 +1855,7 @@
                 footer_prod_rankpro: "RankPro SEO",
                 footer_prod_vailotar: "VaiLotar TravelTech",
                 footer_prod_auditia: "Auditia & Firmeza",
+                footer_prod_raiox: "Rework X-Ray (Calculator)",
                 footer_prod_rpa: "RPA CoE & Enterprise BPM",
                 footer_col_gov: "Corporate & Governance",
                 footer_about: "About TCAI Corp",

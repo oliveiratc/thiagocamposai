@@ -7,6 +7,7 @@ A TCAI Corp desenvolve soluções B2B com foco em Inteligência Artificial corpo
 ## Páginas Principais e Governança
 
 - [Portal Oficial TCAI Corp](https://www.tcaicorp.online/): Página inicial institucional da TCAI Corp com visão executiva de retorno financeiro (ROI), modelos de monetização SaaS B2B e fichas técnicas de engenharia para TI.
+- [Raio-X do Retrabalho](https://www.tcaicorp.online/raio-x-retrabalho): Calculadora gratuita executada 100% no navegador para estimar o custo mensal de tarefas manuais e comparar cenários hipotéticos de automação (25%, 50% e 75%), com cartão PNG compartilhável e privacidade por padrão.
 - [Blog e Insights Executivos](https://www.tcaicorp.online/blog/): Portal editorial de conteúdo diário de Topo e Meio de Funil sobre IA preditiva, Reforma Tributária, logística automotiva, SEO B2B e economia de agentes.
 - [Sobre a Empresa](https://www.tcaicorp.online/about.html): História institucional, trajetória executiva de +15 anos em engenharia, portfólio e dados da empresa.
 - [Canais de Contato](https://www.tcaicorp.online/contact.html): Canais oficiais para atendimento executivo, suporte e novas parcerias estratégicas.
