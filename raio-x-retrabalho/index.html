@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Retrabalho e ROI de Automação | TCAI Corp</title>
+    <meta name="description" content="Calcule gratuitamente o custo do retrabalho na sua empresa e estime o potencial de produtividade com automação de processos, BPM e RPA. Sem login e 100% no navegador.">
+    <script>
+        if (window.location.hostname.indexOf('thiagocampos.ai') !== -1) {
+            window.location.replace('https://www.tcaicorp.online' + window.location.pathname + window.location.search);
+        }
+    </script>
+    <link rel="canonical" href="https://www.tcaicorp.online/raio-x-retrabalho">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Open Graph / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="TCAI Corp">
+    <meta property="og:url" content="https://www.tcaicorp.online/raio-x-retrabalho">
+    <meta property="og:title" content="Calculadora de Retrabalho e ROI de Automação | TCAI Corp">
+    <meta property="og:description" content="Descubra em minutos quanto tempo e dinheiro sua operação dedica a tarefas manuais e explore o potencial da automação de processos (BPM e RPA).">
+    <meta property="og:image" content="https://www.tcaicorp.online/raio-x-retrabalho/og-raio-x-retrabalho.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raio-X do Retrabalho — Calculadora gratuita de custo do retrabalho e ROI da automação da TCAI Corp">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.tcaicorp.online/raio-x-retrabalho">
+    <meta name="twitter:title" content="Calculadora de Retrabalho e ROI de Automação | TCAI Corp">
+    <meta name="twitter:description" content="Descubra em minutos quanto tempo e dinheiro sua operação dedica a tarefas manuais. Sem login e 100% no navegador.">
+    <meta name="twitter:image" content="https://www.tcaicorp.online/raio-x-retrabalho/og-raio-x-retrabalho.png">
+
+    <!-- Favicon e Ícones -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Descoberta Agêntica e Governança -->
+    <meta name="content-signal" content="search=yes, ai-train=no">
+    <link rel="alternate" type="text/markdown" href="https://www.tcaicorp.online/llms.txt" title="Agentic Knowledge Base (llms.txt)">
+    <link rel="about" href="https://www.tcaicorp.online/about.html" title="Sobre a TCAI Corp">
+    <link rel="contact" href="https://www.tcaicorp.online/contact.html" title="Contato">
+    <link rel="terms-of-service" href="https://www.tcaicorp.online/terms.html" title="Termos de Uso">
+    <link rel="privacy-policy" href="https://www.tcaicorp.online/privacidade.html" title="Aviso de Privacidade">
+
+    <!-- Dados Estruturados Schema.org (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://www.tcaicorp.online/raio-x-retrabalho#app",
+          "name": "Raio-X do Retrabalho — Calculadora de Retrabalho e ROI de Automação",
+          "url": "https://www.tcaicorp.online/raio-x-retrabalho",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "inLanguage": "pt-BR",
+          "isAccessibleForFree": true,
+          "description": "Calculadora gratuita que estima o tempo mensal e o custo operacional dedicado a tarefas manuais e compara cenários hipotéticos de redução de esforço (25%, 50% e 75%) com automação de processos, BPM e RPA.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "BRL"
+          },
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://www.tcaicorp.online/#organization",
+            "name": "TCAI Corp",
+            "url": "https://www.tcaicorp.online/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Início",
+              "item": "https://www.tcaicorp.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Raio-X do Retrabalho",
+              "item": "https://www.tcaicorp.online/raio-x-retrabalho"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.tcaicorp.online/raio-x-retrabalho#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Como calcular o custo do retrabalho na empresa?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Multiplique o número de pessoas envolvidas pelo tempo médio de cada execução (em horas) e pela quantidade mensal de execuções por pessoa. Em seguida, multiplique as horas mensais obtidas pelo custo médio da hora de trabalho. Para frequência diária usamos 22 dias úteis por padrão (editável) e, para semanal, o fator 52/12 sem arredondamentos intermediários."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qual é a diferença entre tempo liberado e economia real?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O valor calculado representa capacidade produtiva equivalente ao tempo que poderia deixar de ser gasto em tarefas manuais. Isso não significa lucro imediato nem corte direto de folha ou despesas. A economia efetiva depende de como a empresa realoca essas horas, da complexidade técnica e dos custos de implantação e manutenção da automação."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O que está incluído no diagnóstico de um processo de R$ 497?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O diagnóstico avalia um processo específico e entrega mapeamento do fluxo atual, identificação de oportunidades de automação (BPM, RPA ou IA), estimativa de retorno revisada com dados reais, análise de riscos e plano de implementação. Não há promessa de economia, prazo ou viabilidade antes de avaliar a complexidade."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Os dados que eu preencher ficam salvos ou são enviados para algum servidor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. Toda a calculadora roda exclusivamente no seu navegador, sem login, sem banco de dados e sem envio automático dos valores digitados. A URL de compartilhamento nunca inclui seus dados, e o cartão PNG é gerado localmente e oculta valores em reais por padrão."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans e Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN (mesma configuração do portal TCAI Corp) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        dark: '#090d16'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 20px 40px -15px rgba(37, 99, 235, 0.05)',
+                        'premium-hover': '0 20px 40px -12px rgba(15, 23, 42, 0.12), 0 30px 60px -15px rgba(37, 99, 235, 0.12)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-mesh-subtle {
+            background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 50%);
+        }
+        .badge-sapphire {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(59, 130, 246, 0.14) 100%);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            color: #1d4ed8;
+        }
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 1rem;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            z-index: 9999;
+            font-weight: 700;
+            font-size: 0.875rem;
+            transition: top 0.2s ease-out;
+        }
+        .skip-link:focus {
+            top: 1rem;
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+        h1, h2, h3, h4 {
+            text-wrap: balance;
+            hyphens: none;
+        }
+        .prose-justify {
+            text-align: left;
+            hyphens: none;
+        }
+        @media (min-width: 640px) {
+            .prose-justify {
+                text-align: justify;
+                text-justify: inter-word;
+                -webkit-hyphens: auto;
+                hyphens: auto;
+            }
+        }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+            outline: 2px solid #2563eb !important;
+            outline-offset: 2px !important;
+        }
+        input[type="range"] {
+            accent-color: #2563eb;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .faq-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-[#fcfdfe] text-slate-800 font-sans antialiased bg-mesh-subtle">
+
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Navegação Principal (consistente com o portal TCAI Corp) -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80" aria-label="Navegação principal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="/index.html" class="flex items-center gap-3 group" aria-label="TCAI Corp - Voltar à página inicial">
+                    <img src="/logo-tcai-corp.png" alt="TC AI CORP" class="h-10 sm:h-11 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90">
+                </a>
+
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="/index.html#sobre" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors">Sobre Nós</a>
+                    <a href="/index.html#expertises" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors">Pilares e Soluções</a>
+                    <a href="/index.html#projetos" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors">Produtos e Cases</a>
+                    <a href="/raio-x-retrabalho" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-bold text-primary-700 bg-primary-50 border border-primary-200/70">Raio-X do Retrabalho</a>
+                    <a href="/blog/" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors">Blog e Insights</a>
+                    <a href="/contact.html" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600 hover:bg-slate-50 transition-colors">Contato</a>
+                </div>
+
+                <div class="flex md:hidden items-center">
+                    <button id="mobile-menu-btn" type="button" class="text-slate-700 hover:text-slate-900 p-2 rounded-lg" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
+                        <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-5 space-y-1.5">
+            <a href="/index.html" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">Início</a>
+            <a href="/index.html#expertises" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">Pilares e Soluções</a>
+            <a href="/index.html#projetos" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">Produtos e Cases</a>
+            <a href="/raio-x-retrabalho" aria-current="page" class="block px-3 py-2.5 rounded-lg text-base font-bold text-primary-700 bg-primary-50">Raio-X do Retrabalho</a>
+            <a href="/blog/" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">Blog e Insights</a>
+            <a href="/contact.html" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">Contato</a>
+        </div>
+    </nav>
+
+    <main id="conteudo-principal" tabindex="-1" class="focus:outline-none">
+
+        <!-- 1. Hero Section -->
+        <header class="relative pt-12 pb-14 sm:pt-16 sm:pb-18 border-b border-slate-200/70 bg-gradient-to-b from-white via-[#f8fbff] to-[#fcfdfe] overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[300px] bg-primary-100/45 rounded-full blur-3xl pointer-events-none -z-10" aria-hidden="true"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <nav aria-label="Breadcrumb" class="mb-6 flex justify-center">
+                    <ol class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500">
+                        <li><a href="/index.html" class="hover:text-primary-600 transition-colors">Início</a></li>
+                        <li aria-hidden="true"><i class="fa-solid fa-chevron-right text-[10px]"></i></li>
+                        <li aria-current="page" class="text-primary-700">Raio-X do Retrabalho</li>
+                    </ol>
+                </nav>
+
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-sapphire text-xs font-bold uppercase tracking-wider mb-5">
+                    <i class="fa-solid fa-calculator text-xs" aria-hidden="true"></i>
+                    <span>Ferramenta gratuita • BPM, RPA e Automação</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-5">
+                    Quanto custa o retrabalho na sua empresa?
+                </h1>
+
+                <p class="text-base sm:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-8">
+                    Descubra em minutos quanto tempo e dinheiro sua operação dedica a tarefas manuais e explore o potencial da automação.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-7">
+                    <a href="#calculadora" data-focus-calculator class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-primary-600 hover:bg-primary-700 text-white px-7 py-3.5 rounded-2xl font-bold text-base shadow-lg shadow-primary-600/20 transition-all active:scale-95">
+                        <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i>
+                        <span>Calcular gratuitamente</span>
+                    </a>
+                    <button id="fill-example-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-6 py-3.5 rounded-2xl font-semibold text-sm transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles text-primary-600 text-xs" aria-hidden="true"></i>
+                        <span>Simular exemplo ilustrativo</span>
+                    </button>
+                </div>
+
+                <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-600 mb-6">
+                    <li class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600" aria-hidden="true"></i> Sem login ou cadastro</li>
+                    <li class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600" aria-hidden="true"></i> 100% no seu navegador</li>
+                    <li class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600" aria-hidden="true"></i> Zero envio dos valores</li>
+                </ul>
+
+                <p class="max-w-2xl mx-auto text-xs sm:text-sm text-slate-600 bg-amber-50/80 border border-amber-200/90 rounded-xl px-4 py-3 leading-relaxed">
+                    <strong class="text-amber-900">Transparência:</strong> o resultado é uma estimativa baseada exclusivamente nos dados informados por você e não representa economia garantida. Tempo liberado indica capacidade produtiva potencial, não lucro imediato nem corte automático de despesas.
+                </p>
+            </div>
+        </header>
+
+        <!-- Região ARIA Live para anúncios acessíveis -->
+        <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- 2. Calculadora Gratuita e 3. Resultado Visual -->
+        <section id="calculadora" class="py-12 sm:py-16" aria-labelledby="calc-heading">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8 max-w-3xl">
+                    <h2 id="calc-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                        Simule o custo operacional de uma tarefa repetitiva
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 prose-justify">
+                        Escolha um processo recorrente (como conciliação financeira, conferência cadastral ou triagem de chamados). Preencha a frequência <strong>por pessoa</strong> para evitar dupla contagem no cálculo.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Coluna Esquerda: Formulário -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 shadow-premium p-6 sm:p-8">
+                        <form id="rework-form" novalidate class="space-y-5">
+
+                            <div id="form-error-summary" role="alert" class="hidden rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800"></div>
+
+                            <!-- Nome ou categoria (opcional) -->
+                            <div class="grid grid-cols-1 gap-4">
+                                <div>
+                                    <label for="process-category" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                        Categoria <span class="font-normal text-slate-500">(opcional)</span>
+                                    </label>
+                                    <select id="process-category" name="category" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-primary-600">
+                                        <option value="">Selecionar área...</option>
+                                        <option value="financeiro">Financeiro</option>
+                                        <option value="compras">Compras e Suprimentos</option>
+                                        <option value="rh">Recursos Humanos (RH)</option>
+                                        <option value="atendimento">Atendimento e Suporte</option>
+                                        <option value="ti">TI e Operações</option>
+                                        <option value="outros">Outros processos</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="process-name" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                        Nome do processo <span class="font-normal text-slate-500">(opcional)</span>
+                                    </label>
+                                    <input id="process-name" name="processName" type="text" maxlength="80" placeholder="Ex.: Conciliação diária" autocomplete="off" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary-600">
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 -mt-3">
+                                O nome digitado fica apenas na tela atual: nunca é enviado para analytics, URL ou cartão compartilhável.
+                            </p>
+
+                            <!-- Número de pessoas -->
+                            <div>
+                                <label for="people-count" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Número de pessoas que realizam a tarefa <span class="text-rose-600" aria-hidden="true">*</span>
+                                </label>
+                                <input id="people-count" name="people" type="text" inputmode="numeric" required placeholder="Ex.: 3" aria-describedby="people-help error-people" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-primary-600">
+                                <p id="people-help" class="mt-1 text-xs text-slate-500">Quantidade de colaboradores que executam essa mesma rotina.</p>
+                                <p id="error-people" class="hidden mt-1 text-xs font-semibold text-rose-700" role="alert"></p>
+                            </div>
+
+                            <!-- Tempo médio por execução (minutos) -->
+                            <div>
+                                <label for="minutes-per-execution" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Tempo médio de cada execução por pessoa (minutos) <span class="text-rose-600" aria-hidden="true">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input id="minutes-per-execution" name="minutesPerExecution" type="text" inputmode="decimal" required placeholder="Ex.: 120" aria-describedby="minutes-help error-minutesPerExecution" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 pr-14 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-primary-600">
+                                    <span class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-xs font-bold text-slate-500">min</span>
+                                </div>
+                                <p id="minutes-help" class="mt-1 text-xs text-slate-500">Duração média de uma execução feita por uma única pessoa (ex.: 120 min = 2 horas).</p>
+                                <p id="error-minutesPerExecution" class="hidden mt-1 text-xs font-semibold text-rose-700" role="alert"></p>
+                            </div>
+
+                            <!-- Frequência: diária ou semanal -->
+                            <fieldset class="space-y-3 rounded-2xl bg-slate-50/90 border border-slate-200 p-4">
+                                <legend class="text-sm font-bold text-slate-800 px-1">Frequência por pessoa <span class="text-rose-600" aria-hidden="true">*</span></legend>
+                                <div class="grid grid-cols-2 gap-2" role="group" aria-label="Unidade de frequência">
+                                    <button type="button" data-frequency-mode="daily" aria-pressed="true" class="py-2 px-3 rounded-xl border text-sm font-bold transition-all text-center bg-primary-600 text-white border-primary-600 shadow-sm">
+                                        Por dia
+                                    </button>
+                                    <button type="button" data-frequency-mode="weekly" aria-pressed="false" class="py-2 px-3 rounded-xl border text-sm font-bold transition-all text-center bg-white text-slate-700 border-slate-200 hover:bg-slate-50">
+                                        Por semana
+                                    </button>
+                                </div>
+
+                                <div>
+                                    <label id="executions-label" for="executions-count" class="block text-sm font-bold text-slate-800 mb-1">
+                                        Execuções por dia (por pessoa)
+                                    </label>
+                                    <input id="executions-count" name="executions" type="text" inputmode="decimal" required placeholder="Ex.: 1" aria-describedby="executions-help error-executions" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-primary-600">
+                                    <p id="executions-help" class="mt-1 text-xs text-slate-600">Quantas vezes uma única pessoa executa a tarefa em um dia útil. Não multiplique pelo total da equipe.</p>
+                                    <p id="error-executions" class="hidden mt-1 text-xs font-semibold text-rose-700" role="alert"></p>
+                                </div>
+
+                                <div id="business-days-wrapper">
+                                    <label for="business-days" class="block text-sm font-bold text-slate-800 mb-1">
+                                        Dias úteis por mês <span class="font-normal text-slate-500">(editável)</span>
+                                    </label>
+                                    <input id="business-days" name="businessDays" type="text" inputmode="numeric" value="22" aria-describedby="days-help error-businessDays" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 focus:border-primary-600">
+                                    <p id="days-help" class="mt-1 text-xs text-slate-500">Padrão de 22 dias úteis/mês (ajuste entre 1 e 31 conforme sua operação).</p>
+                                    <p id="error-businessDays" class="hidden mt-1 text-xs font-semibold text-rose-700" role="alert"></p>
+                                </div>
+                            </fieldset>
+
+                            <!-- Custo médio da hora -->
+                            <div>
+                                <label for="hourly-rate" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Custo médio da hora de trabalho (R$) <span class="text-rose-600" aria-hidden="true">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-sm font-bold text-slate-500">R$</span>
+                                    <input id="hourly-rate" name="hourlyRate" type="text" inputmode="decimal" required placeholder="Ex.: 40,00" aria-describedby="rate-help error-hourlyRate" class="w-full rounded-xl border border-slate-300 bg-white pl-12 pr-4 py-2.5 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-primary-600">
+                                </div>
+                                <p id="rate-help" class="mt-1 text-xs text-slate-500">Use um custo médio aproximado por hora (pode incluir encargos).</p>
+                                <p id="error-hourlyRate" class="hidden mt-1 text-xs font-semibold text-rose-700" role="alert"></p>
+                            </div>
+
+                            <!-- Percentual hipotético de redução de esforço -->
+                            <div class="space-y-3 rounded-2xl bg-blue-50/50 border border-blue-200/70 p-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="reduction-pct" class="text-sm font-bold text-slate-900">
+                                        Redução hipotética de esforço (%)
+                                    </label>
+                                    <div class="relative w-24">
+                                        <input id="reduction-pct" name="reductionPct" type="text" inputmode="decimal" value="50" aria-describedby="reduction-help error-reductionPct" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 pr-7 text-right text-sm font-extrabold text-primary-700">
+                                        <span class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-xs font-bold text-slate-500">%</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2" role="group" aria-label="Cenários rápidos de redução de esforço">
+                                    <button type="button" data-scenario-pct="25" aria-pressed="false" class="py-2 rounded-xl border text-sm font-bold transition-all text-center bg-white text-slate-700 border-slate-200 hover:border-primary-400">25%</button>
+                                    <button type="button" data-scenario-pct="50" aria-pressed="true" class="py-2 rounded-xl border text-sm font-bold transition-all text-center bg-slate-900 text-white border-slate-900 shadow-sm">50%</button>
+                                    <button type="button" data-scenario-pct="75" aria-pressed="false" class="py-2 rounded-xl border text-sm font-bold transition-all text-center bg-white text-slate-700 border-slate-200 hover:border-primary-400">75%</button>
+                                </div>
+
+                                <input id="reduction-range" type="range" min="0" max="100" step="1" value="50" aria-label="Ajustar percentual hipotético de redução de esforço" class="w-full cursor-pointer">
+                                <p id="reduction-help" class="text-xs text-slate-600">Aceita qualquer valor entre 0% e 100%. Use 25% conservador, 50% intermediário ou 75% otimista.</p>
+                                <p id="error-reductionPct" class="hidden text-xs font-semibold text-rose-700" role="alert"></p>
+                            </div>
+
+                            <!-- Ações -->
+                            <div class="pt-1 flex flex-col sm:flex-row gap-3">
+                                <button id="calculate-btn" type="submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-bold text-base py-3.5 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all active:scale-95">
+                                    <i class="fa-solid fa-calculator text-sm" aria-hidden="true"></i>
+                                    <span>Calcular resultado</span>
+                                </button>
+                                <button id="reset-form-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm py-3.5 px-4 rounded-2xl transition-colors">
+                                    Limpar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Coluna Direita: Painel de Resultado Visual -->
+                    <div class="lg:col-span-7 space-y-6">
+
+                        <!-- Estado inicial (antes do cálculo) -->
+                        <div id="result-empty" class="bg-white rounded-3xl border border-dashed border-slate-300 p-8 sm:p-10 text-center">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-primary-50 border border-primary-100 text-primary-600 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-chart-column text-2xl" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                                Seu Raio-X aparecerá aqui em segundos
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto mb-6">
+                                Preencha os campos ao lado e clique em <strong>Calcular resultado</strong> para visualizar horas mensais, custo estimado, comparação entre 25%, 50% e 75% e oportunidades típicas da área.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto text-left text-xs text-slate-600">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="block text-slate-800 mb-1">Fórmula determinística</strong>
+                                    Sem IA paga e sem números aleatórios. Mesma entrada gera sempre o mesmo resultado.
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="block text-slate-800 mb-1">Privacidade por padrão</strong>
+                                    Os valores ficam apenas no navegador e não entram na URL compartilhada.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estado calculado -->
+                        <div id="result-panel" class="hidden space-y-6" aria-live="polite">
+
+                            <!-- 4 KPIs principais -->
+                            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-premium-hover">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                                        Resultado da simulação
+                                    </span>
+                                    <span class="text-xs text-slate-400">Estimativa hipotética • não garantida</span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Horas dedicadas por mês</p>
+                                        <p id="kpi-current-hours" class="font-display text-3xl sm:text-4xl font-extrabold text-white">—</p>
+                                        <p id="kpi-current-hours-meta" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Custo estimado mensal</p>
+                                        <p id="kpi-current-cost" class="font-display text-3xl sm:text-4xl font-extrabold text-amber-300">—</p>
+                                        <p class="text-xs text-slate-300 mt-2">Baseado nas horas atuais e no custo/hora informado.</p>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-primary-600/25 border border-sky-400/35 p-5">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-sky-200 mb-2">Horas potencialmente recuperáveis</p>
+                                        <p id="kpi-recoverable-hours" class="font-display text-3xl sm:text-4xl font-extrabold text-sky-300">—</p>
+                                        <p id="kpi-recoverable-meta" class="text-xs text-sky-100 mt-2"></p>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-emerald-600/20 border border-emerald-400/35 p-5">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-emerald-200 mb-2">Valor anual equivalente (capacidade)</p>
+                                        <p id="kpi-annual-value" class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-300">—</p>
+                                        <p id="kpi-monthly-equiv-note" class="text-xs text-emerald-100 mt-2 leading-relaxed"></p>
+                                    </div>
+                                </div>
+
+                                <p id="selected-formula-summary" class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-300 leading-relaxed"></p>
+
+                                <div class="mt-5 flex flex-wrap items-center gap-3">
+                                    <a id="cta-result-bridge" href="https://wa.me/5511958325848" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-sm px-5 py-2.5 rounded-xl transition-colors">
+                                        <span>Solicitar diagnóstico (R$ 497)</span>
+                                        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="#compartilhar" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-sky-200 hover:text-white px-3 py-2">
+                                        <i class="fa-solid fa-share-nodes text-xs" aria-hidden="true"></i>
+                                        <span>Gerar cartão compartilhável</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Comparação visual 25%, 50% e 75% -->
+                            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-premium p-6 sm:p-8">
+                                <h3 class="font-display text-xl font-extrabold text-slate-900 mb-2">
+                                    Comparação de cenários: 25%, 50% e 75%
+                                </h3>
+                                <p class="text-sm text-slate-600 mb-5 prose-justify">
+                                    Automatizar um processo raramente elimina 100% do trabalho humano. Compare uma hipótese conservadora (25%), intermediária (50%) e otimista (75%) — sempre tratando o valor como <strong>capacidade liberada equivalente</strong>, não redução automática de folha ou lucro garantido.
+                                </p>
+
+                                <div id="scenarios-bars" class="space-y-3 mb-6"></div>
+
+                                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                                    <table class="min-w-full divide-y divide-slate-200">
+                                        <caption class="sr-only">Tabela comparativa dos cenários de redução de esforço de 25%, 50% e 75%</caption>
+                                        <thead class="bg-slate-50">
+                                            <tr>
+                                                <th scope="col" class="py-3 px-3 text-left text-xs font-bold uppercase tracking-wider text-slate-600">Cenário</th>
+                                                <th scope="col" class="py-3 px-3 text-right text-xs font-bold uppercase tracking-wider text-slate-600">Horas/mês</th>
+                                                <th scope="col" class="py-3 px-3 text-right text-xs font-bold uppercase tracking-wider text-slate-600">Equiv. mensal</th>
+                                                <th scope="col" class="py-3 px-3 text-right text-xs font-bold uppercase tracking-wider text-slate-600">Equiv. anual</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="scenarios-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Sugestões determinísticas por categoria -->
+                            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-premium p-6 sm:p-8">
+                                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-700 mb-2">
+                                    <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                                    <span>Referência determinística • sem IA paga</span>
+                                </div>
+                                <h3 id="suggestions-title" class="font-display text-xl font-extrabold text-slate-900 mb-2">
+                                    Frentes comuns para avaliar
+                                </h3>
+                                <p id="suggestions-note" class="text-xs sm:text-sm text-slate-600 mb-4 prose-justify"></p>
+                                <ul id="suggestions-list" class="space-y-2.5"></ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Mecanismo de Crescimento Orgânico (Cartão PNG compartilhável localmente) -->
+        <section id="compartilhar" class="hidden py-12 bg-slate-50 border-y border-slate-200/80" aria-labelledby="share-heading">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-primary-700 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-image text-xs" aria-hidden="true"></i>
+                            Cartão local • Privado por padrão
+                        </span>
+                        <h2 id="share-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Compartilhe o potencial sem expor seus dados
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed prose-justify">
+                            Gere uma imagem PNG diretamente no seu navegador, sem serviços pagos. Nome da empresa, custo por hora, salários, quantidade de pessoas e detalhes do processo <strong>nunca</strong> são incluídos no cartão nem na URL compartilhada.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input id="toggle-card-values" type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-primary-600 focus:ring-primary-600">
+                                <span class="text-sm text-slate-800 leading-snug">
+                                    <strong>Exibir estimativa em R$ no cartão</strong>
+                                    <span class="block text-xs text-slate-500 mt-0.5">Opcional e desativado por padrão. Nunca exibe custo/hora ou salários.</span>
+                                </span>
+                            </label>
+                            <div class="text-xs text-slate-600 border-t border-slate-100 pt-2.5">
+                                <span class="font-semibold text-slate-700">Texto principal:</span>
+                                <span id="share-card-headline-preview" class="block mt-1 italic text-slate-700"></span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button id="download-card-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors whitespace-nowrap sm:flex-1">
+                                <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+                                <span>Baixar cartão</span>
+                            </button>
+                            <button id="share-tool-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors whitespace-nowrap sm:flex-1">
+                                <i class="fa-solid fa-share-nodes text-xs" aria-hidden="true"></i>
+                                <span>Compartilhar ferramenta</span>
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-slate-500">
+                            Link compartilhado (sem dados preenchidos): <code id="share-clean-url" class="font-mono text-primary-700 break-words">https://www.tcaicorp.online/raio-x-retrabalho</code>
+                        </p>
+
+                        <div id="share-feedback" role="status" class="hidden rounded-xl border px-3.5 py-2.5 text-xs font-semibold"></div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="rounded-3xl overflow-hidden border border-slate-300 shadow-premium-hover bg-slate-900">
+                            <canvas id="share-card-canvas" width="1200" height="630" class="w-full h-auto block" role="img" aria-label="Prévia do cartão visual compartilhável do Raio-X do Retrabalho da TCAI Corp"></canvas>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2.5 text-center">
+                            Visualização prévia em 1200×630 px. Nenhuma publicação automática é realizada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Conversão em Receita -->
+        <section id="diagnostico" class="py-16 sm:py-20 bg-white border-b border-slate-200/80" aria-labelledby="offer-heading">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-sapphire text-xs font-bold uppercase tracking-wider mb-4">
+                        Próximo passo opcional
+                    </span>
+                    <h2 id="offer-heading" class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                        Quer descobrir como automatizar esse processo com segurança?
+                    </h2>
+                    <p class="text-base text-slate-600 leading-relaxed">
+                        Comece pelo diagnóstico técnico de um processo específico antes de investir em ferramentas ou código. Sem checkout online nesta fase: você inicia o contato voluntariamente pelo canal oficial da TCAI Corp.
+                    </p>
+                </div>
+
+                <!-- Escada de Oferta Inicial -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <!-- Degrau 1: Diagnóstico (destaque) -->
+                    <article class="rounded-3xl border-2 border-primary-600 bg-primary-50/40 p-7 shadow-premium flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-600 text-white text-[11px] font-bold uppercase tracking-wider mb-4">
+                                Oferta de entrada
+                            </div>
+                            <h3 class="font-display text-xl font-extrabold text-slate-900 mb-1">Diagnóstico de um processo</h3>
+                            <p class="font-display text-3xl font-black text-primary-700 mb-4">R$ 497</p>
+                            <p class="text-sm text-slate-700 mb-4 prose-justify">
+                                Avaliação estruturada de uma rotina prioritária para embasar decisão técnica e financeira antes da implementação:
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary-600 mt-1 text-xs" aria-hidden="true"></i><span>Mapeamento do processo atual (etapas e gargalos).</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary-600 mt-1 text-xs" aria-hidden="true"></i><span>Oportunidades de BPM, RPA ou IA aplicáveis.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary-600 mt-1 text-xs" aria-hidden="true"></i><span>Estimativa de retorno revisada com premissas reais.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary-600 mt-1 text-xs" aria-hidden="true"></i><span>Análise de riscos e dependências de sistemas.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-primary-600 mt-1 text-xs" aria-hidden="true"></i><span>Plano de implementação recomendado por fases.</span></li>
+                            </ul>
+                        </div>
+                        <p class="mt-5 pt-4 border-t border-primary-200/80 text-xs text-slate-600">
+                            Não prometemos economia, prazo ou entrega antes de avaliar a complexidade real do ambiente.
+                        </p>
+                    </article>
+
+                    <!-- Degrau 2: Implementação -->
+                    <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider mb-4">
+                                Fase 2 • Sob escopo
+                            </div>
+                            <h3 class="font-display text-xl font-extrabold text-slate-900 mb-1">Implementação de automação</h3>
+                            <p class="font-display text-2xl sm:text-3xl font-black text-slate-900 mb-4">a partir de <span class="whitespace-nowrap">R$ 1.500</span></p>
+                            <p class="text-sm text-slate-600 leading-relaxed prose-justify">
+                                Desenvolvimento, testes e entrada assistida em operação conforme escopo validado no diagnóstico, respeitando integrações, acessos e governança da sua empresa.
+                            </p>
+                        </div>
+                        <p class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            Valor final e cronograma definidos somente mediante avaliação técnica e escopo aprovado.
+                        </p>
+                    </article>
+
+                    <!-- Degrau 3: Acompanhamento -->
+                    <article class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider mb-4">
+                                Fase 3 • Recorrência
+                            </div>
+                            <h3 class="font-display text-xl font-extrabold text-slate-900 mb-1">Acompanhamento recorrente</h3>
+                            <p class="font-display text-2xl sm:text-3xl font-black text-slate-900 mb-4">a partir de <span class="whitespace-nowrap">R$ 297/mês</span></p>
+                            <p class="text-sm text-slate-600 leading-relaxed prose-justify">
+                                Monitoramento, ajustes evolutivos e suporte operacional contínuo para automações em produção, com escopo e SLA ajustados ao volume e criticidade do fluxo.
+                            </p>
+                        </div>
+                        <p class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500">
+                            Contratação opcional, conforme necessidade e escopo acordado.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- CTAs voluntários no canal oficial da TCAI Corp -->
+                <div class="rounded-3xl bg-slate-900 text-white p-7 sm:p-10 text-center">
+                    <p class="text-sm text-slate-300 mb-5 max-w-2xl mx-auto">
+                        Canal oficial TCAI Corp: WhatsApp <strong class="text-white">+55 (11) 95832-5848</strong> e e-mail <strong class="text-white font-mono">contato@tcaicorp.online</strong>. Ao clicar, abrimos uma mensagem sugerida para você revisar — nenhum envio acontece automaticamente.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                        <a id="cta-primary-diagnostic" href="https://wa.me/5511958325848" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1faa4b] text-slate-950 font-extrabold text-base px-7 py-3.5 rounded-2xl shadow-lg transition-all active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+                            <span>Solicitar diagnóstico</span>
+                        </a>
+                        <a id="cta-secondary-understand" href="https://wa.me/5511958325848" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-sm px-6 py-3.5 rounded-2xl transition-colors">
+                            <i class="fa-regular fa-comments text-base" aria-hidden="true"></i>
+                            <span>Entender meu resultado</span>
+                        </a>
+                    </div>
+                    <p class="mt-4 text-xs text-slate-400">
+                        Prefere e-mail? <a id="cta-email-alternative" href="mailto:contato@tcaicorp.online" class="text-sky-300 underline hover:text-white">Enviar mensagem para contato@tcaicorp.online</a>. Sem pagamento ou checkout nesta página.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FAQ Curto e SEO Natural -->
+        <section id="faq" class="py-16 sm:py-20 bg-[#fcfdfe]" aria-labelledby="faq-heading">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <h2 id="faq-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+                        Perguntas frequentes
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600">
+                        Entenda a metodologia do cálculo, o papel de BPM e RPA na produtividade e o que esperar do diagnóstico.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 list-none">
+                            <span>Como calcular o custo do retrabalho na empresa?</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform faq-chevron flex-shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed prose-justify">
+                            Multiplique o número de pessoas envolvidas pelo tempo médio de cada execução (em horas) e pela quantidade mensal de execuções por pessoa. Em seguida, multiplique as horas mensais obtidas pelo custo médio da hora de trabalho. Para frequência diária usamos 22 dias úteis por padrão (editável) e, para semanal, o fator 52/12 sem arredondamentos intermediários.
+                        </p>
+                    </details>
+
+                    <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 list-none">
+                            <span>Qual é a diferença entre tempo liberado e economia real?</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform faq-chevron flex-shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed prose-justify">
+                            O valor calculado representa capacidade produtiva equivalente ao tempo que poderia deixar de ser gasto em tarefas manuais. Isso não significa lucro imediato nem corte direto de folha ou despesas. A economia efetiva depende de como a empresa realoca essas horas, da complexidade técnica e dos custos de implantação e manutenção da automação.
+                        </p>
+                    </details>
+
+                    <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 list-none">
+                            <span>O que está incluído no diagnóstico de um processo de R$ 497?</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform faq-chevron flex-shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed prose-justify">
+                            O diagnóstico avalia um processo específico e entrega mapeamento do fluxo atual, identificação de oportunidades de automação (BPM, RPA ou IA), estimativa de retorno revisada com dados reais, análise de riscos e plano de implementação. Não há promessa de economia, prazo ou viabilidade antes de avaliar a complexidade.
+                        </p>
+                    </details>
+
+                    <details class="group bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-slate-900 list-none">
+                            <span>Os dados que eu preencher ficam salvos ou são enviados para algum servidor?</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform faq-chevron flex-shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed prose-justify">
+                            Não. Toda a calculadora roda exclusivamente no seu navegador, sem login, sem banco de dados e sem envio automático dos valores digitados. A URL de compartilhamento nunca inclui seus dados, e o cartão PNG é gerado localmente e oculta valores em reais por padrão.
+                        </p>
+                    </details>
+                </div>
+
+                <!-- Contexto educativo leve para SEO (BPM, RPA, ROI da automação) -->
+                <div class="mt-10 p-6 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600 leading-relaxed space-y-2">
+                    <h3 class="font-bold text-slate-900 text-base">Por que medir o custo do retrabalho antes de automatizar?</h3>
+                    <p class="prose-justify">
+                        Em projetos de <strong>automação de processos</strong>, <strong>BPM</strong> e <strong>RPA</strong>, estimar o volume mensal de esforço manual ajuda gestores a priorizar onde o ganho de <strong>produtividade</strong> tende a ser maior. Antes de calcular o <strong>ROI da automação</strong> definitivo, é fundamental validar exceções, qualidade dos dados e regras de negócio em um diagnóstico técnico estruturado.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Institucional TCAI Corp -->
+    <footer class="bg-slate-900 text-white py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                <a href="/index.html" class="flex items-center">
+                    <img src="/logo-tcai-corp-dark.png" alt="TC AI CORP" class="h-10 w-auto object-contain">
+                </a>
+                <nav class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300" aria-label="Links do rodapé">
+                    <a href="/index.html" class="hover:text-white transition-colors">Início</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="/raio-x-retrabalho" class="text-sky-300 font-bold hover:text-white transition-colors">Raio-X do Retrabalho</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="/blog/" class="hover:text-white transition-colors">Blog e Insights</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="/about.html" class="hover:text-white transition-colors">Sobre Nós</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="/contact.html" class="hover:text-white transition-colors">Contato</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="/terms.html" class="hover:text-white transition-colors">Termos de Uso</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="/privacidade.html" class="hover:text-white transition-colors">Privacidade (LGPD)</a>
+                    <span aria-hidden="true">•</span>
+                    <a href="/sitemap.xml" class="hover:text-white transition-colors">Sitemap</a>
+                </nav>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <p>© 2026 TCAI Corp. Todos os direitos reservados. Portal oficial: www.tcaicorp.online</p>
+                <p>Calculadora local • Sem armazenamento de dados preenchidos • <a href="/privacidade.html" class="text-sky-300 underline hover:text-white">Aviso de Privacidade</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Banner LGPD consistente com index.html -->
+    <aside id="lgpd-banner" class="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-slate-900/95 backdrop-blur-md text-white p-3.5 sm:p-5 rounded-2xl border border-slate-700/80 shadow-2xl hidden" aria-label="Aviso de Privacidade e LGPD" role="dialog">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-primary-600/20 text-primary-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i class="fa-solid fa-shield-halved text-sm" aria-hidden="true"></i>
+            </div>
+            <div class="flex-1 text-xs text-slate-300 leading-relaxed prose-justify">
+                <strong class="text-white block font-bold mb-1">Privacidade e Proteção de Dados (LGPD)</strong>
+                <span>Esta calculadora roda 100% no seu navegador e não envia valores dos campos para servidores. Registramos apenas eventos agregados sem dados pessoais caso você autorize. Saiba mais no nosso <a href="/privacidade.html" class="text-primary-400 underline hover:text-primary-300">Aviso de Privacidade</a>.</span>
+            </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-end gap-2.5">
+            <button id="lgpd-accept-btn" type="button" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-95">
+                Entendido
+            </button>
+        </div>
+    </aside>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="back-to-top" type="button" class="fixed bottom-6 right-6 z-40 bg-slate-900/90 hover:bg-primary-600 text-white w-12 h-12 rounded-2xl shadow-xl border border-slate-700/80 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3 cursor-pointer focus-visible:opacity-100 focus-visible:pointer-events-auto" aria-label="Voltar ao topo da página">
+        <i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i>
+    </button>
+
+    <!-- Scripts locais (zero dependências externas extras) -->
+    <script src="/raio-x-retrabalho/engine.js" defer></script>
+    <script src="/raio-x-retrabalho/analytics.js" defer></script>
+    <script src="/raio-x-retrabalho/share-card.js" defer></script>
+    <script src="/raio-x-retrabalho/app.js" defer></script>
+</body>
+</html>

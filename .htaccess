@@ -16,6 +16,7 @@ RewriteRule ^contact/?$ contact.html [L]
 RewriteRule ^terms/?$ terms.html [L]
 RewriteRule ^termos/?$ terms.html [L]
 RewriteRule ^privacy/?$ privacidade.html [L]
+RewriteRule ^raio-x-retrabalho/?$ raio-x-retrabalho/index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
