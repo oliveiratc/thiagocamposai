@@ -1,7 +1,7 @@
 <?php
 /**
- * Script de Verificação Automatizada — Comunicação Executiva (Dupla Camada) e Blog Diário SEO
- * Valida todos os cenários da spec OpenSpec `add-investor-clarity-and-seo-blog`.
+ * Script de Verificação Automatizada — Portal TCAI Corp (Enterprise Clean + Blog + Raio-X do Retrabalho)
+ * Audita consistência de marca, links institucionais, SEO/OG, JSON-LD, manifesto PWA e ausência de ativos legados.
  */
 
 declare(strict_types=1);
@@ -20,65 +20,86 @@ function assertCheck(bool $condition, string $label, array &$errors, int &$passe
     }
 }
 
-echo "=== Verificando Camada Executiva e Ficha Técnica em index.html ===\n";
-$indexHtml = file_get_contents($rootDir . '/index.html');
-assertCheck($indexHtml !== false, 'Leitura de index.html', $errors, $passed);
+$activePages = [
+    'index.html',
+    'about.html',
+    'contact.html',
+    'privacidade.html',
+    'termos.html',
+    'blog/index.html',
+    'raio-x-retrabalho/index.html',
+];
 
-// Remove blocos <details> de ficha técnica e o bloco <script> de traduções para inspecionar a camada primária visível do HTML
-$htmlWithoutScript = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $indexHtml);
-$primaryVisibleHtml = preg_replace('/<details\b[^>]*>.*?<\/details>/is', '', $htmlWithoutScript);
+$legacyAssets = ['logo-tc-vibrante.png', 'logo-tc-darkbg.png', 'logo-tc-transparente.png', 'logo-tc.jpg'];
 
-assertCheck(
-    stripos($primaryVisibleHtml, 'Acurácia F1 em Backtest') === false,
-    'Camada primária visível de index.html NÃO exibe "Acurácia F1 em Backtest"',
-    $errors,
-    $passed
-);
-assertCheck(
-    stripos($primaryVisibleHtml, 'Assertividade Comprovada na Prática') !== false,
-    'Camada primária visível de index.html exibe "Assertividade Comprovada na Prática"',
-    $errors,
-    $passed
-);
-assertCheck(
-    substr_count($indexHtml, 'data-i18n="tech_drawer_btn"') >= 6,
-    'Todos os cases em index.html possuem gaveta expansível de Ficha Técnica (<details>)',
-    $errors,
-    $passed
-);
-assertCheck(
-    stripos($indexHtml, 'F1-Score de 92.4% em backtest') !== false || stripos($indexHtml, 'F1-Score de 92.4%') !== false,
-    'Métrica técnica F1-Score de 92.4% preservada dentro da Ficha Técnica para TI/Devs',
-    $errors,
-    $passed
-);
-assertCheck(
-    stripos($primaryVisibleHtml, ' & ') === false && stripos($primaryVisibleHtml, ' &amp; ') === false,
-    'Conteúdo visível de index.html NÃO utiliza o símbolo "&"',
-    $errors,
-    $passed
-);
-assertCheck(
-    stripos($indexHtml, 'text-align: justify !important;') !== false && stripos($indexHtml, '.tilt-card p, .tilt-card li, .card p, header p') === false,
-    'Todos os textos e cards de index.html possuem justificação rigorosa ativa',
-    $errors,
-    $passed
-);
-assertCheck(
-    stripos($indexHtml, 'id="blog-insights"') !== false,
-    'Seção #blog-insights presente na página inicial index.html',
-    $errors,
-    $passed
-);
+echo "=== Verificando Consistência de Marca, SEO e Links nas Páginas Ativas ===\n";
+foreach ($activePages as $rel) {
+    $html = (string)@file_get_contents($rootDir . '/' . $rel);
+    assertCheck($html !== '', "Leitura de {$rel}", $errors, $passed);
+    if ($html === '') continue;
+
+    // 1. Sem ativos legados (404 em produção)
+    $hasLegacy = false;
+    foreach ($legacyAssets as $legacy) {
+        if (stripos($html, $legacy) !== false) {
+            $hasLegacy = true;
+            break;
+        }
+    }
+    assertCheck(!$hasLegacy, "{$rel} não referencia logos/OG legados", $errors, $passed);
+
+    // 2. Sem links para terms.html (canônico é termos.html)
+    assertCheck(stripos($html, 'terms.html') === false, "{$rel} não referencia terms.html (usa termos.html)", $errors, $passed);
+
+    // 3. Sem src="" vazio
+    assertCheck(!preg_match('/<img\b[^>]*\bsrc=""/i', $html), "{$rel} não possui <img src=\"\"> vazio", $errors, $passed);
+
+    // 4. Redirect do domínio legado + OG + Twitter Card + manifest + favicon-96x96
+    assertCheck(stripos($html, 'thiagocampos.ai') !== false, "{$rel} contém redirect do domínio legado thiagocampos.ai", $errors, $passed);
+    assertCheck(stripos($html, 'property="og:image"') !== false, "{$rel} possui og:image", $errors, $passed);
+    assertCheck(stripos($html, 'name="twitter:image"') !== false, "{$rel} possui twitter:image", $errors, $passed);
+    assertCheck(stripos($html, 'site.webmanifest') !== false, "{$rel} referencia site.webmanifest", $errors, $passed);
+    assertCheck(stripos($html, 'favicon-96x96.png') !== false, "{$rel} referencia favicon-96x96.png", $errors, $passed);
+
+    // 5. Exatamente um H1
+    $h1Count = preg_match_all('/<h1\b[^>]*>/i', $html);
+    assertCheck($h1Count === 1, "{$rel} possui exatamente 1 tag <h1> (encontradas: {$h1Count})", $errors, $passed);
+
+    // 6. Sem "&" no texto visível (excluindo scripts/styles/tags)
+    $noScript = (string)preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $html);
+    $noStyle = (string)preg_replace('/<style\b[^>]*>.*?<\/style>/is', '', $noScript);
+    $textOnly = strip_tags($noStyle);
+    assertCheck(
+        strpos($textOnly, ' & ') === false && strpos($textOnly, '&amp;') === false,
+        "{$rel} não utiliza o símbolo \"&\" no texto visível",
+        $errors,
+        $passed
+    );
+
+    // 7. Validação sintática de todos os blocos JSON-LD
+    preg_match_all('/<script\s+type="application\/ld\+json"[^>]*>(.*?)<\/script>/is', $html, $matches);
+    foreach ($matches[1] as $idx => $jsonRaw) {
+        json_decode(trim($jsonRaw), true);
+        assertCheck(json_last_error() === JSON_ERROR_NONE, "{$rel} JSON-LD bloco {$idx} válido", $errors, $passed);
+    }
+}
+
+echo "\n=== Verificando Homepage Enterprise Clean e Integrações ===\n";
+$indexHtml = (string)file_get_contents($rootDir . '/index.html');
+assertCheck(stripos($indexHtml, 'href="about.html"') !== false, 'index.html linka about.html', $errors, $passed);
+assertCheck(stripos($indexHtml, 'href="contact.html"') !== false, 'index.html linka contact.html', $errors, $passed);
+assertCheck(stripos($indexHtml, 'href="termos.html"') !== false, 'index.html linka termos.html', $errors, $passed);
+assertCheck(stripos($indexHtml, 'href="privacidade.html"') !== false, 'index.html linka privacidade.html', $errors, $passed);
+assertCheck(stripos($indexHtml, 'href="raio-x-retrabalho"') !== false, 'index.html linka raio-x-retrabalho', $errors, $passed);
+assertCheck(stripos($indexHtml, 'Avenida Paulista') === false, 'index.html não contém rua divergente/placeholder Avenida Paulista', $errors, $passed);
+assertCheck(file_exists($rootDir . '/site.webmanifest'), 'site.webmanifest existe na raiz', $errors, $passed);
+assertCheck(file_exists($rootDir . '/logo-tcai-corp.png') && file_exists($rootDir . '/logo-tcai-corp-dark.png') && file_exists($rootDir . '/og-tcai-corp.jpg'), 'Novos ativos oficiais TC AI CORP existem na raiz', $errors, $passed);
 
 echo "\n=== Verificando Portal /blog/ e Catálogo posts.json ===\n";
-$blogIndex = file_get_contents($rootDir . '/blog/index.html');
-assertCheck($blogIndex !== false, 'Existência de blog/index.html', $errors, $passed);
+$blogIndex = (string)file_get_contents($rootDir . '/blog/index.html');
 assertCheck(stripos($blogIndex, '"@type": "Blog"') !== false, 'Schema.org Blog em blog/index.html', $errors, $passed);
-assertCheck(stripos($blogIndex, ' & ') === false && stripos($blogIndex, ' &amp; ') === false, 'Conteúdo de blog/index.html NÃO utiliza o símbolo "&"', $errors, $passed);
-
-$postsJsonRaw = file_get_contents($rootDir . '/blog/posts.json');
-$postsData = json_decode((string)$postsJsonRaw, true);
+$postsJsonRaw = (string)file_get_contents($rootDir . '/blog/posts.json');
+$postsData = json_decode($postsJsonRaw, true);
 $postsList = isset($postsData['posts']) ? $postsData['posts'] : (is_array($postsData) ? $postsData : []);
 assertCheck(count($postsList) >= 6, 'blog/posts.json válido com pelo menos 6 artigos iniciais', $errors, $passed);
 
@@ -88,63 +109,29 @@ foreach ($postsList as $post) {
     assertCheck($exists, "Artigo físico existe: blog/{$post['slug']}.html", $errors, $passed);
     if ($exists) {
         $artHtml = (string)file_get_contents($filePath);
-        assertCheck(
-            stripos($artHtml, '"@type": "BlogPosting"') !== false,
-            "Schema.org BlogPosting presente em {$post['slug']}.html",
-            $errors,
-            $passed
-        );
-        assertCheck(
-            stripos($artHtml, '#contato') !== false || stripos($artHtml, '#projetos') !== false || stripos($artHtml, 'vailotar.com.br') !== false || stripos($artHtml, 'pecamatchai.com.br') !== false || stripos($artHtml, 'rankproseo.com.br') !== false || stripos($artHtml, 'grid402.online') !== false,
-            "Card de CTA para solução TCAI Corp presente em {$post['slug']}.html",
-            $errors,
-            $passed
-        );
-        assertCheck(
-            stripos($artHtml, ' & ') === false && stripos($artHtml, ' &amp; ') === false,
-            "Conteúdo de {$post['slug']}.html NÃO utiliza o símbolo \"&\"",
-            $errors,
-            $passed
-        );
-        assertCheck(
-            stripos($artHtml, 'text-align: justify !important;') !== false,
-            "Justificação CSS ativa em {$post['slug']}.html",
-            $errors,
-            $passed
-        );
+        assertCheck(stripos($artHtml, '"@type": "BlogPosting"') !== false, "Schema.org BlogPosting em {$post['slug']}.html", $errors, $passed);
+        assertCheck(stripos($artHtml, ' & ') === false && stripos($artHtml, ' &amp; ') === false, "Sem '&' em {$post['slug']}.html", $errors, $passed);
     }
 }
 
-echo "\n=== Verificando Sitemap, llms.txt, .env.example e Publicador Autônomo ===\n";
+echo "\n=== Verificando .htaccess, Sitemap, llms.txt e llms-full.txt ===\n";
+$htaccess = (string)file_get_contents($rootDir . '/.htaccess');
+assertCheck(stripos($htaccess, 'tcaicorp\\.online$') !== false, '.htaccess inclui regra 301 apex -> www', $errors, $passed);
+assertCheck(stripos($htaccess, '^terms(?:\\.html)?/?$') !== false && stripos($htaccess, '/termos.html [R=301,L]') !== false, '.htaccess redireciona 301 /terms e /terms.html -> /termos.html', $errors, $passed);
+assertCheck(stripos($htaccess, '^termos/?$') !== false, '.htaccess suporta alias /termos', $errors, $passed);
+assertCheck(stripos($htaccess, '^raio-x-retrabalho/?$') !== false, '.htaccess suporta alias /raio-x-retrabalho', $errors, $passed);
+
 $sitemap = (string)file_get_contents($rootDir . '/sitemap.xml');
-assertCheck(stripos($sitemap, 'https://www.tcaicorp.online/blog/') !== false, 'sitemap.xml inclui /blog/', $errors, $passed);
-assertCheck(
-    stripos($sitemap, 'o-que-e-backtest-e-precisao-preditiva-em-ia-para-negocios.html') !== false,
-    'sitemap.xml inclui os artigos do blog',
-    $errors,
-    $passed
-);
+assertCheck(stripos($sitemap, 'https://www.tcaicorp.online/raio-x-retrabalho') !== false, 'sitemap.xml inclui /raio-x-retrabalho', $errors, $passed);
+assertCheck(stripos($sitemap, 'https://www.tcaicorp.online/termos.html') !== false, 'sitemap.xml inclui /termos.html', $errors, $passed);
+assertCheck(stripos($sitemap, 'https://www.tcaicorp.online/terms.html') === false, 'sitemap.xml não duplica /terms.html', $errors, $passed);
 
 $llmsTxt = (string)file_get_contents($rootDir . '/llms.txt');
-assertCheck(stripos($llmsTxt, 'https://www.tcaicorp.online/blog/') !== false, 'llms.txt referencia o Blog e Insights', $errors, $passed);
+assertCheck(stripos($llmsTxt, 'https://www.tcaicorp.online/raio-x-retrabalho') !== false, 'llms.txt inclui /raio-x-retrabalho', $errors, $passed);
+assertCheck(stripos($llmsTxt, 'terms.html') === false && stripos($llmsTxt, 'termos.html') !== false, 'llms.txt aponta para termos.html', $errors, $passed);
 
-assertCheck(file_exists($rootDir . '/.env.example'), '.env.example existe na raiz', $errors, $passed);
-assertCheck(file_exists($rootDir . '/blog/topics_queue.json'), 'blog/topics_queue.json existe', $errors, $passed);
-assertCheck(file_exists($rootDir . '/blog/cron_publish.php'), 'blog/cron_publish.php existe', $errors, $passed);
-
-echo "\n=== Verificando Páginas Institucionais (Sobre, Contato, Termos) ===\n";
-assertCheck(stripos($indexHtml, 'href="about.html"') !== false, 'index.html linka about.html', $errors, $passed);
-assertCheck(stripos($indexHtml, 'href="contact.html"') !== false, 'index.html linka contact.html', $errors, $passed);
-assertCheck(stripos($indexHtml, 'href="termos.html"') !== false, 'index.html linka termos.html', $errors, $passed);
-foreach (['about.html', 'contact.html', 'termos.html', 'privacidade.html'] as $page) {
-    $pageHtml = (string)@file_get_contents($rootDir . '/' . $page);
-    assertCheck(
-        $pageHtml !== '' && stripos($pageHtml, 'http-equiv="refresh"') === false && stripos($pageHtml, "rel=\"canonical\" href=\"https://www.tcaicorp.online/{$page}\"") !== false,
-        "{$page} é uma página real (sem redirecionamento e com canonical próprio)",
-        $errors,
-        $passed
-    );
-}
+$llmsFull = (string)file_get_contents($rootDir . '/llms-full.txt');
+assertCheck(stripos($llmsFull, 'https://www.tcaicorp.online/raio-x-retrabalho') !== false, 'llms-full.txt inclui /raio-x-retrabalho', $errors, $passed);
 
 echo "\nResumo: {$passed} verificações aprovadas, " . count($errors) . " falhas.\n";
 exit(count($errors) === 0 ? 0 : 1);

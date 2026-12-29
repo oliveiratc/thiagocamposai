@@ -5,16 +5,20 @@
 RewriteEngine On
 RewriteBase /
 
+# 0. Redirecionamento canonico 301 apex -> www (preservando path e query string)
+RewriteCond %{HTTP_HOST} ^tcaicorp\.online$ [NC]
+RewriteRule ^(.*)$ https://www.tcaicorp.online/$1 [R=301,L]
+
 # 1. Negociação de Conteúdo Markdown para Agentes de IA
 # Quando um agente solicita Accept: text/markdown na homepage, serve llms.txt
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^(index\.html)?$ llms.txt [L]
 
-# 2. Aliases amigáveis para rotas de descoberta de agentes
+# 2. Aliases amigáveis e redirecionamento canônico de Termos
 RewriteRule ^about/?$ about.html [L]
 RewriteRule ^contact/?$ contact.html [L]
-RewriteRule ^terms/?$ terms.html [L]
-RewriteRule ^termos/?$ terms.html [L]
+RewriteRule ^terms(?:\.html)?/?$ https://www.tcaicorp.online/termos.html [R=301,L]
+RewriteRule ^termos/?$ termos.html [L]
 RewriteRule ^privacy/?$ privacidade.html [L]
 RewriteRule ^raio-x-retrabalho/?$ raio-x-retrabalho/index.html [L]
 </IfModule>

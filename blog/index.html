@@ -5,14 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog e Insights Executivos B2B | TCAI Corp</title>
     <meta name="description" content="Central de inteligência e artigos executivos da TCAI Corp: guias práticos sobre previsão de demanda, Reforma Tributária (IBS/CBS), eficiência em frotas, SEO B2B e Inteligência Artificial corporativa.">
+    <script>
+        if (window.location.hostname.indexOf('thiagocampos.ai') !== -1) {
+            window.location.replace('https://www.tcaicorp.online' + window.location.pathname + window.location.search);
+        }
+    </script>
     <link rel="canonical" href="https://www.tcaicorp.online/blog/">
 
-    <!-- OpenGraph -->
+    <!-- OpenGraph e Twitter Cards -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.tcaicorp.online/blog/">
     <meta property="og:title" content="Blog e Insights Executivos B2B | TCAI Corp">
     <meta property="og:description" content="Conteúdos práticos sem jargões técnicos sobre Inteligência Artificial aplicada a negócios, previsão de receita, gestão fiscal e eficiência operacional.">
-    <meta property="og:image" content="https://www.tcaicorp.online/logo-tc.jpg">
+    <meta property="og:image" content="https://www.tcaicorp.online/og-tcai-corp.jpg">
+    <meta property="og:site_name" content="TCAI Corp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.tcaicorp.online/blog/">
+    <meta name="twitter:title" content="Blog e Insights Executivos B2B | TCAI Corp">
+    <meta name="twitter:description" content="Conteúdos práticos sem jargões técnicos sobre Inteligência Artificial aplicada a negócios, previsão de receita, gestão fiscal e eficiência operacional.">
+    <meta name="twitter:image" content="https://www.tcaicorp.online/og-tcai-corp.jpg">
 
     <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2">
@@ -39,7 +50,7 @@
             "url": "https://www.tcaicorp.online/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://www.tcaicorp.online/logo-tc-transparente.png"
+              "url": "https://www.tcaicorp.online/logo-tcai-corp.png"
             }
           }
         },
@@ -76,13 +87,22 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
+                            50: '#f0f5fa',
+                            100: '#dce8f5',
+                            500: '#165a9e',
+                            600: '#0b4a8b',
+                            700: '#072f5f',
+                            800: '#062348',
+                            900: '#041122',
+                        },
+                        navy: {
+                            50: '#f0f5fa',
+                            100: '#dce8f5',
+                            600: '#165a9e',
+                            700: '#0b4a8b',
+                            800: '#072f5f',
+                            900: '#062348',
+                            950: '#041122',
                         }
                     },
                     fontFamily: {
@@ -111,7 +131,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
                 <a href="../index.html" class="flex items-center gap-3">
-                    <img src="../logo-tc-vibrante.png" alt="TCAI Corp" class="h-12 w-auto object-contain">
+                    <img src="../logo-tcai-corp.png" alt="TC AI CORP" width="168" height="55" class="h-10 w-auto object-contain">
                 </a>
                 <div class="hidden md:flex items-center space-x-2">
                     <a href="../index.html#sobre" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-primary-600">Sobre Nós</a>
@@ -324,17 +344,18 @@
     </main>
 
     <!-- Rodapé -->
-    <footer class="bg-slate-900 text-white py-12 border-t border-slate-800 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <footer class="bg-navy-950 text-white py-12 border-t border-navy-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
             <div class="flex items-center gap-3">
-                <img src="../logo-tc-darkbg.png" alt="TCAI Corp" class="h-8 w-auto">
+                <img src="../logo-tcai-corp-dark.png" alt="TC AI CORP" width="136" height="45" class="h-8 w-auto object-contain">
                 <span>© 2026 TCAI Corp. Todos os direitos reservados.</span>
             </div>
             <div class="flex flex-wrap gap-4">
                 <a href="../index.html" class="hover:text-white">Portal Principal</a>
+                <a href="../raio-x-retrabalho" class="hover:text-sky-300">Raio-X do Retrabalho</a>
                 <a href="../about.html" rel="about" class="hover:text-white">Sobre</a>
                 <a href="../contact.html" rel="contact" class="hover:text-white">Contato</a>
-                <a href="../terms.html" rel="terms-of-service" class="hover:text-white">Termos de Uso</a>
+                <a href="../termos.html" rel="terms-of-service" class="hover:text-white">Termos de Uso</a>
                 <a href="../privacidade.html" rel="privacy-policy" class="hover:text-white">Privacidade</a>
                 <a href="../sitemap.xml" class="hover:text-white">Sitemap</a>
             </div>

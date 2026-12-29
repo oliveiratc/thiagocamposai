@@ -262,14 +262,14 @@ def run(out_dir: Path):
             page.screenshot(path=str(out_dir / "desktop_oferta.png"), full_page=False)
             page.screenshot(path=str(out_dir / "desktop_full.png"), full_page=True)
 
-            # Verifica integridade das rotas existentes do portal
+            # Verifica integridade das rotas existentes do portal (HTTP 200, sem imagens quebradas e sem 404)
             for existing_route, marker in [
                 ("/", "Raio-X"),
                 ("/blog/", "Raio-X do Retrabalho"),
                 ("/about.html", "TCAI Corp"),
                 ("/contact.html", "contato@tcaicorp.online"),
                 ("/privacidade.html", "LGPD"),
-                ("/terms.html", "TCAI Corp"),
+                ("/termos.html", "TCAI Corp"),
             ]:
                 resp = page.goto(f"{base}{existing_route}", wait_until="domcontentloaded")
                 txt = page.locator("body").inner_text()

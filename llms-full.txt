@@ -83,7 +83,13 @@ A TCAI Corp fundamenta suas iniciativas no pragmatismo tecnológico: a Inteligê
 - **Segmento:** Fiscal e Tributário (IBS e CBS na Reforma Tributária).
 - **Solução Desenvolvida:** Captura direta na SEFAZ com Certificado A1, extração multimodal e auditoria preventiva por Consenso Dual-IA com 99.8% de assertividade.
 
-### 7. Centros de Excelência (CoE) em RPA e Gestão de Processos
+### 7. Raio-X do Retrabalho (https://www.tcaicorp.online/raio-x-retrabalho)
+- **Tipo:** Ferramenta gratuita (calculadora executada 100% no navegador, sem login, sem banco de dados e sem envio de dados pessoais).
+- **Finalidade:** Estimar o tempo mensal e o custo operacional dedicado a tarefas manuais e comparar cenários hipotéticos de redução de esforço (25%, 50% e 75%) com automação de processos, BPM e RPA.
+- **Privacidade:** Cartão visual PNG gerado localmente (valores em R$ ocultos por padrão) e URL de compartilhamento sempre limpa (sem dados preenchidos).
+- **Oferta de entrada opcional:** Diagnóstico de um processo (R$ 497), implementação de automação (a partir de R$ 1.500, mediante escopo) e acompanhamento recorrente (a partir de R$ 297/mês, conforme escopo), sempre iniciados voluntariamente pelo usuário via WhatsApp (+55 11 95832-5848) ou e-mail (`contato@tcaicorp.online`).
+
+### 8. Centros de Excelência (CoE) em RPA e Gestão de Processos
 - **Escopo:** Liderança e arquitetura de esteiras de automação robótica em grandes corporações (Wipro Limited, Boa Vista, Indra), com mais de 45 robôs simultâneos em operação, mais de 120.000 horas operacionais poupadas anualmente e governança estrita de TI.
 
 ---
