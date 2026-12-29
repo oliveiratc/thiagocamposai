@@ -3,7 +3,7 @@
  * TCAI Corp — Motor 100% Autônomo de Publicação Diária de Conteúdo SEO (Topo e Meio de Funil)
  *
  * Como configurar no Cron Job da Hostinger (1x por dia):
- *   php /home/u596682454/domains/tcaicorp.online/public_html/blog/cron_publish.php
+ *   php /home/u637629962/domains/tcaicorp.online/public_html/blog/cron_publish.php
  *
  * Ou via requisição HTTP autenticada com o token definido no arquivo .env:
  *   https://www.tcaicorp.online/blog/cron_publish.php?token=SEU_BLOG_CRON_SECRET
@@ -98,24 +98,16 @@ foreach ($queue as $idx => $item) {
     }
 }
 
-// Caso todas as pautas da fila já tenham sido publicadas, cria uma nova pauta cíclica datada
+// Caso todas as pautas da fila já tenham sido publicadas, encerra sem gerar conteúdo duplicado (SEO)
 if ($selectedTopic === null) {
-    $dateSuffix = date('Y-m-d');
-    $selectedTopic = [
-        'slug'            => 'panorama-executiva-ia-e-eficiencia-b2b-' . $dateSuffix,
-        'title'           => 'Panorama Executivo (' . date('d/m/Y') . '): Como empresas B2B estão protegendo margens com Inteligência Artificial prática',
-        'excerpt'         => 'Análise atualizada sobre redução de custos operacionais, previsão antecipada de receitas e blindagem fiscal sem jargões técnicos.',
-        'category'        => 'IA Corporativa e Agentes Autônomos',
-        'category_slug'   => 'ia-agentes',
-        'funnel_stage'    => 'Topo de Funil',
-        'funnel_slug'     => 'topo',
-        'read_time'       => '5 min de leitura',
-        'related_product' => 'Portfólio TCAI Corp',
-        'related_url'     => 'https://www.tcaicorp.online/#projetos',
-        'tldr'            => 'A adoção executiva de Inteligência Artificial deixou de ser experimental: o foco de investidores e diretores agora está em soluções que reduzem despesas operacionais (OPEX), protegem créditos tributários e antecipam a demanda comercial.',
-        'keywords'        => ['inteligência artificial b2b', 'eficiência operacional', 'retorno sobre investimento ia', 'tcai corp'],
-        'published'       => false
-    ];
+    if (!$isCli) {
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    echo json_encode([
+        'status'  => $dryRun ? 'dry_run_idle' : 'idle',
+        'message' => 'Nenhuma pauta inédita pendente em topics_queue.json. Nenhum artigo duplicado foi gerado.'
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . PHP_EOL;
+    exit(0);
 }
 
 // 5. Geração do corpo do artigo: Gemini API (se configurada) + Fallback Editorial Estruturado
@@ -156,7 +148,7 @@ function tcai_generate_article_body(array $topic, string $apiKey): string
             $json = json_decode($resp, true);
             $text = $json['candidates'][0]['content']['parts'][0]['text'] ?? '';
             $text = trim(preg_replace('/^```html|```$/m', '', (string) $text));
-            $text = str_replace([' e ', ' e '], ' e ', $text);
+            $text = str_replace([' &amp; ', ' & '], ' e ', $text);
             if (strlen($text) > 300) {
                 return $text;
             }
@@ -232,13 +224,24 @@ $articleHtml = <<<HTML
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{$title} | TCAI Corp</title>
     <meta name="description" content="{$excerpt}">
+    <script>
+        if (window.location.hostname.indexOf('thiagocampos.ai') !== -1) {
+            window.location.replace('https://www.tcaicorp.online' + window.location.pathname + window.location.search);
+        }
+    </script>
     <link rel="canonical" href="https://www.tcaicorp.online/blog/{$slug}.html">
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.tcaicorp.online/blog/{$slug}.html">
     <meta property="og:title" content="{$title}">
     <meta property="og:description" content="{$excerpt}">
-    <meta property="og:image" content="https://www.tcaicorp.online/logo-tc.jpg">
+    <meta property="og:image" content="https://www.tcaicorp.online/og-tcai-corp.jpg">
+    <meta property="og:site_name" content="TCAI Corp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.tcaicorp.online/blog/{$slug}.html">
+    <meta name="twitter:title" content="{$title}">
+    <meta name="twitter:description" content="{$excerpt}">
+    <meta name="twitter:image" content="https://www.tcaicorp.online/og-tcai-corp.jpg">
 
     <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2">
@@ -261,7 +264,7 @@ $articleHtml = <<<HTML
           "publisher": {
             "@type": "Organization",
             "name": "TCAI Corp",
-            "logo": { "@type": "ImageObject", "url": "https://www.tcaicorp.online/logo-tc-transparente.png" }
+            "logo": { "@type": "ImageObject", "url": "https://www.tcaicorp.online/logo-tcai-corp.png" }
           },
           "mainEntityOfPage": "https://www.tcaicorp.online/blog/{$slug}.html"
         }
@@ -278,7 +281,10 @@ $articleHtml = <<<HTML
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { primary: { 50: '#eff6ff', 100: '#dbeafe', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af' } },
+                    colors: {
+                        primary: { 50: '#f0f5fa', 100: '#dce8f5', 600: '#0b4a8b', 700: '#072f5f', 800: '#062348' },
+                        navy: { 50: '#f0f5fa', 100: '#dce8f5', 700: '#0b4a8b', 800: '#072f5f', 900: '#062348', 950: '#041122' }
+                    },
                     fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], display: ['Outfit', 'sans-serif'] }
                 }
             }
@@ -300,11 +306,12 @@ $articleHtml = <<<HTML
     <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center">
             <a href="../index.html" class="flex items-center gap-3">
-                <img src="../logo-tc-vibrante.png" alt="TCAI Corp" class="h-11 w-auto">
+                <img src="../logo-tcai-corp.png" alt="TC AI CORP" width="168" height="55" class="h-10 w-auto object-contain">
             </a>
-            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
-                <a href="index.html" class="text-slate-600 hover:text-primary-600 px-3 py-2 rounded-lg"><i class="fa-solid fa-arrow-left mr-1"></i> Todos os Artigos</a>
-                <a href="../index.html#contato" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-xl shadow-sm">Falar com Especialista</a>
+            <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+                <a href="index.html" class="text-slate-600 hover:text-primary-600 px-2.5 py-2 rounded-lg"><i class="fa-solid fa-arrow-left mr-1"></i> Artigos</a>
+                <a href="../raio-x-retrabalho" class="hidden sm:inline text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-2 rounded-lg">Raio-X do Retrabalho</a>
+                <a href="../index.html#contato" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-xl shadow-sm">Contato</a>
             </div>
         </div>
     </nav>
@@ -347,10 +354,21 @@ $articleHtml = <<<HTML
                 </a>
             </div>
         </div>
+        <aside class="mt-8 p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" aria-label="Ferramenta gratuita Raio-X do Retrabalho">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-primary-700 block mb-1">Ferramenta gratuita • sem login</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1">Quanto o trabalho manual custa na sua operação?</h3>
+                <p class="text-sm text-slate-600">Simule em minutos no Raio-X do Retrabalho (100% no navegador) e compare cenários de automação de 25%, 50% e 75%.</p>
+            </div>
+            <a href="../raio-x-retrabalho?utm_source=blog&amp;utm_medium=organic&amp;utm_campaign=cta_artigo" class="flex-shrink-0 inline-flex items-center gap-2 bg-slate-900 hover:bg-primary-700 text-white px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition-colors whitespace-nowrap">
+                <span>Calcular gratuitamente</span>
+                <i class="fa-solid fa-arrow-right text-[11px]" aria-hidden="true"></i>
+            </a>
+        </aside>
     </main>
 
-    <footer class="bg-slate-900 text-white py-10 border-t border-slate-800 mt-16 text-center text-xs text-slate-400">
-        <p>© 2026 TCAI Corp • <a href="index.html" class="text-primary-400 hover:underline">Voltar para Blog e Insights</a> • <a href="../index.html" class="text-primary-400 hover:underline">Portal Institucional</a></p>
+    <footer class="bg-navy-950 text-white py-10 border-t border-navy-800 mt-16 text-center text-xs text-slate-300">
+        <p>© 2026 TCAI Corp • <a href="index.html" class="text-sky-300 hover:underline">Blog e Insights</a> • <a href="../raio-x-retrabalho" class="text-sky-300 hover:underline">Raio-X do Retrabalho</a> • <a href="../termos.html" class="text-sky-300 hover:underline">Termos de Uso</a> • <a href="../privacidade.html" class="text-sky-300 hover:underline">Privacidade</a> • <a href="../index.html" class="text-sky-300 hover:underline">Portal Institucional</a></p>
     </footer>
 </body>
 </html>

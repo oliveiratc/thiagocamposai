@@ -14,13 +14,15 @@ RewriteRule ^(.*)$ https://www.tcaicorp.online/$1 [R=301,L]
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^(index\.html)?$ llms.txt [L]
 
-# 2. Aliases amigáveis e redirecionamento canônico de Termos
+# 2. Aliases amigáveis, redirecionamento canônico de Termos e consolidação SEO de panoramas duplicados
 RewriteRule ^about/?$ about.html [L]
 RewriteRule ^contact/?$ contact.html [L]
 RewriteRule ^terms(?:\.html)?/?$ https://www.tcaicorp.online/termos.html [R=301,L]
 RewriteRule ^termos/?$ termos.html [L]
 RewriteRule ^privacy/?$ privacidade.html [L]
 RewriteRule ^raio-x-retrabalho/?$ raio-x-retrabalho/index.html [L]
+RewriteCond %{REQUEST_URI} !/blog/panorama-executiva-ia-e-eficiencia-b2b-2026-12-29\.html$
+RewriteRule ^blog/panorama-executiva-ia-e-eficiencia-b2b-\d{4}-\d{2}-\d{2}\.html$ https://www.tcaicorp.online/blog/panorama-executiva-ia-e-eficiencia-b2b-2026-12-29.html [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
